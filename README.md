@@ -1,20 +1,38 @@
-# fresh_mart_analysis
-Global Sales Performance Analysis
-Project Overview
-This project focuses on transforming raw transactional data into actionable business insights. I built a series of complex SQL queries to help a global supermarket chain understand its most loyal customers, top-performing staff, and critical sales trends.
- Technical Challenges & Solutions
-Challenge: The "Group By" Limitation (Error 1055)
-* Problem: While trying to find the top-selling product per month, I encountered errors regarding non-aggregated columns.
-* Solution: I mastered the logic of grouping by multiple dimensions (monthname and product_name) and utilized Common Table Expressions (CTEs) to isolate monthly winners. This ensured the data remained accurate and logically sound.
-Challenge: Identifying the 80/20 Pareto Segment
-* Problem: Identifying which specific customers drive the majority of revenue without manually sorting thousands of rows.
-* Solution: I engineered a multi-stage CTE to aggregate total spend per customer, allowing the business to identify the 11 "VIP" customers (the top 20%) responsible for the bulk of the store's success.
-   Key Business Insights Derived
-* Staff Optimization: Developed a Staff Leaderboard using ROW_NUMBER() and RANK() window functions. This allows management to see exactly who is driving revenue (e.g., Mary leading with 672 in sales).
-* Customer Loyalty: Identified "Frequent Flyers" (customers with >3 orders) to help target loyalty marketing campaigns.
-* Basket Analysis: Calculated the Average Order Value (AOV) at the product level, revealing that high-volume items like Rice 5kg are key revenue anchors.
-  SQL Skills Demonstrated
-* Advanced Joins: Multi-table joins (connecting staff, orders, order_items, and products).
-* Window Functions: ROW_NUMBER() OVER(ORDER BY ...) for ranking.
-* Common Table Expressions (CTEs): Using WITH clauses for clean, readable, and modular code.
-* Data Integrity: Filtering for valid transactions (WHERE quantity > 0).
+
+ 🛒 Fresh Mart Global Sales Analysis
+
+  Project Overview
+This project transforms raw transactional data into actionable business intelligence. I developed a suite of SQL queries to analyze customer loyalty, staff performance, and seasonal sales trends for a global supermarket chain.
+
+---
+
+Technical Challenges & Solutions
+
+1. The "Group By" Hurdle 
+Challenge: Encountered aggregation errors when trying to isolate the top-selling product per month.
+Solution: Refined the logic by grouping across multiple dimensions (monthname and product_name) and using CTEs to ensure data integrity.
+
+2. Implementing the 80/20 Pareto RuleChallenge:* Identifying the specific 20% of customers driving 80% of total revenue.
+Solution:* Engineered a multi-stage *Common Table Expression (CTE)* to aggregate total spend and filter the high-value segment.
+
+AND MANY MORE
+
+
+
+ Key Business Insights
+
+Employee Performance Leaderboard*
+Using *Window Functions* (ROW_NUMBER), I created a real-time ranking of sales staff.
+
+Monthly Sales Trends*
+Analysis of peak shopping periods to optimize inventory and staffing levels.
+![Monthly Sales](./Screenshot%202026-03-12%20210429.png)
+
+(./Screenshot%2026-03-12%210206.png)
+Screenshot 2026-03-12 210306.png
+
+
+SQL Skills Demonstrated
+* *Advanced Joins:* 4-table relational joins.
+* *Window Functions:* OVER(), PARTITION BY, and RANK().
+* *CTEs:* Complex WITH clauses for modular query design.
